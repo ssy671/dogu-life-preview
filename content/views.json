@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T00:00:07.675358Z",
+  "updated_at": "2026-11-30T21:16:24.004629Z",
   "counts": {
     "check-email-in-windows": 5,
     "name-files-consistently": 5,
@@ -73,12 +73,12 @@
     "prepare-offline-work-materials": 1,
     "compare-two-document-versions": 3,
     "preview-batch-file-renaming": 3,
-    "handover-a-small-automation": 1,
+    "handover-a-small-automation": 2,
     "separate-spreadsheet-input-and-results": 1,
     "write-a-readme-for-an-archive": 3,
-    "set-a-small-work-in-progress-limit": 1,
+    "set-a-small-work-in-progress-limit": 2,
     "verify-export-before-changing-tools": 3,
-    "write-a-reproducible-error-report": 1,
+    "write-a-reproducible-error-report": 2,
     "check-a-form-with-keyboard-only": 1,
     "include-time-zone-in-a-meeting-invite": 1
   }
