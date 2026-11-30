@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-23T21:14:52.158061Z",
+  "updated_at": "2026-11-30T00:00:07.675358Z",
   "counts": {
     "check-email-in-windows": 5,
     "name-files-consistently": 5,
@@ -35,7 +35,7 @@
     "start-with-one-notes-app": 4,
     "write-actionable-review-comments": 4,
     "verify-duplicate-files-before-delete": 4,
-    "prepare-meeting-agenda-for-decision": 4,
+    "prepare-meeting-agenda-for-decision": 5,
     "check-before-online-form-submission": 4,
     "review-old-shared-links": 4,
     "clean-copied-table-format": 4,
