@@ -184,21 +184,6 @@ header nav a[aria-current="page"] { text-decoration: underline; text-underline-o
   .discovery-teaser .discovery-link { color: #edf2e4; }
 }
 
-/* Coarse/touch devices: only two ambient rings inside the decorative hero. */
-.ripple-ambient::before, .ripple-ambient::after {
-  content: ''; position: absolute; width: 160px; height: 160px; left: 12%; top: 68%;
-  /* Dual-tone edge stays legible without relying on dark-mode media detection. */
-  border: 1.5px solid #3f6b50; border-radius: 50%; opacity: 0; pointer-events: none;
-  box-shadow: 0 0 0 .75px rgba(248, 255, 237, .85);
-  animation: ambient-water-ring 3.8s ease-out infinite;
-}
-.ripple-ambient::after { animation-delay: -1.9s; }
-@keyframes ambient-water-ring {
-  0% { transform: translate(-50%, -50%) scale(.12); opacity: 0; }
-  18% { opacity: .46; }
-  100% { transform: translate(-50%, -50%) scale(1.25); opacity: 0; }
-}
-
 /* Liquid Glass-inspired controls only: reading surfaces stay opaque.
    Use an opaque first paint; enhancement is local CSS with no script or asset. */
 body > header {
@@ -447,4 +432,128 @@ main > .hero .note {
     background: Highlight;
     color: HighlightText;
   }
+}
+
+/* Dark lens: let the colored layers and white rim read on an ink surface.
+   Automatic OS/browser preference only; the light rendering remains untouched. */
+@media (prefers-color-scheme: dark) {
+  main > .hero {
+    color-scheme: dark;
+    color: #f1fbfa;
+    border-color: #739caa;
+    background: #183b49;
+    box-shadow: inset 0 1px 1px rgba(191,236,241,.68), inset 0 -2px 4px rgba(7,24,32,.65),
+                0 19px 44px -20px rgba(14,52,68,.71);
+  }
+  main > .hero::before {
+    background:
+      radial-gradient(ellipse at 88% 1%, rgba(83,172,171,.88), transparent 52%),
+      radial-gradient(ellipse at 107% 67%, #426e9e 2%, transparent 61%),
+      radial-gradient(ellipse at 46% 123%, #3d6490 2%, transparent 57%),
+      radial-gradient(ellipse at -17% -23%, #426c58 10%, transparent 53%),
+      repeating-linear-gradient(153deg, transparent 0 49px, rgba(176,229,231,.26) 51px 52px, transparent 57px 76px),
+      linear-gradient(129deg, #17323c 18%, #205061 63%, #253b60 100%);
+  }
+  main > .hero::after {
+    border-color: #91c6cf;
+    background: linear-gradient(106deg, rgba(8,29,38,.53) 7%, rgba(15,41,53,.39) 54%, rgba(32,66,81,.11) 100%);
+    box-shadow: inset 1px 1px 4px rgba(190,238,241,.54),
+                inset 0 -4px 9px rgba(21,63,86,.58);
+  }
+  main > .hero h1 {
+    color: #f1fbfa;
+    text-shadow: 0 1px 2px rgba(7,25,29,.37);
+  }
+  main > .hero p {
+    color: #dcefed;
+  }
+  main > .hero .eyebrow {
+    color: #b9ddd4;
+  }
+  main > .hero #today-link {
+    color: #102f2b;
+    background: linear-gradient(170deg, #d2f5de, #a7dfc9 80%);
+    box-shadow: inset 0 1px 0 #effff6, 0 6px 16px rgba(8,30,43,.49);
+  }
+  main > .hero #today-link:hover {
+    background: #d9f6e5;
+  }
+  main > .hero #today-link:focus-visible {
+    outline-color: #f1fffb;
+  }
+  main > .hero .hero-art {
+    color: #e6fbf6;
+    border-color: #a2d2db;
+    background:
+      radial-gradient(ellipse at 19% 5%, rgba(160,225,208,.46), transparent 63%),
+      radial-gradient(ellipse at 87% 103%, rgba(127,166,210,.44), transparent 61%),
+      linear-gradient(120deg, rgba(114,171,174,.27), rgba(40,84,118,.44));
+    box-shadow: inset 1px 1px 3px rgba(190,237,237,.71),
+                inset 0 -2px 5px rgba(9,41,65,.44),
+                0 20px 36px -20px rgba(3,22,34,.62);
+  }
+  main > .hero .note {
+    color: #183e37;
+    background: linear-gradient(145deg, rgba(236,252,244,.97), rgba(207,236,232,.92));
+    border-color: #ccf2ec;
+    box-shadow: 11px 15px 0 rgba(103,179,172,.55), 0 12px 28px rgba(8,35,43,.52);
+  }
+  main > .hero .note small {
+    color: #405d4c;
+  }
+}
+@media (prefers-color-scheme: dark) and (prefers-reduced-transparency: reduce),
+       (prefers-color-scheme: dark) and (prefers-contrast: more) {
+  main > .hero {
+    background: #193944;
+    border-color: #a5cbd4;
+    box-shadow: none;
+  }
+  main > .hero .hero-art {
+    background: #234c5a;
+    border-color: #a5cbd4;
+    box-shadow: none;
+  }
+  main > .hero .note {
+    background: #e4f1ea;
+    border-color: #fff;
+    box-shadow: none;
+  }
+}
+@media (prefers-color-scheme: dark) and (forced-colors: active) {
+  main > .hero,
+  main > .hero .hero-art,
+  main > .hero .note {
+    background: Canvas;
+    color: CanvasText;
+    border-color: CanvasText;
+    box-shadow: none;
+  }
+  main > .hero h1,
+  main > .hero p,
+  main > .hero .eyebrow,
+  main > .hero .note small {
+    color: CanvasText;
+    text-shadow: none;
+  }
+  main > .hero #today-link {
+    background: Highlight;
+    color: HighlightText;
+    box-shadow: none;
+  }
+}
+
+/* Coarse/touch devices: only two ambient rings inside the decorative hero. */
+.ripple-ambient::before, .ripple-ambient::after {
+  content: ''; position: absolute; width: 160px; height: 160px; left: 12%; top: 68%;
+  /* Dual-tone edge stays legible without relying on dark-mode media detection. */
+  border: 1.5px solid #3f6b50; border-radius: 50%; opacity: 0; pointer-events: none;
+  box-shadow: 0 0 0 .75px rgba(248, 255, 237, .85);
+  animation: ambient-water-ring 3.8s ease-out infinite;
+}
+.ripple-ambient::after { animation-delay: -1.9s; }
+@keyframes ambient-water-ring {
+  0% { transform: translate(-50%, -50%) scale(.12); opacity: 0; }
+  18% { opacity: .46; }
+  100% { transform: translate(-50%, -50%) scale(1.25); opacity: 0; }
 }
