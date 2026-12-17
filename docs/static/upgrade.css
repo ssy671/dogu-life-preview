@@ -317,3 +317,134 @@ body > header > nav a[aria-current="page"] {
     border: 1px solid HighlightText;
   }
 }
+
+/* Hero lens: the material is visible over local color and contour layers. */
+main > .hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: clamp(16px, 2.7vw, 38px) 0 clamp(28px, 3.8vw, 56px);
+  padding: clamp(28px, 5vw, 69px);
+  gap: clamp(27px, 4.4vw, 64px);
+  border: 1px solid #91adad;
+  border-radius: clamp(25px, 3.7vw, 47px);
+  background: #edf5ef;
+  box-shadow: inset 0 1px 1px #fff, inset 0 -1px 2px rgba(58,96,96,.30),
+              0 20px 54px -30px rgba(33,87,91,.57);
+}
+main > .hero::before,
+main > .hero::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+main > .hero::before {
+  z-index: -2;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 77% 1%, rgba(255,255,255,.88) 0%, transparent 32%),
+    radial-gradient(ellipse at 107% 63%, #96ccd2 0%, transparent 54%),
+    radial-gradient(ellipse at 46% 122%, #a0c2e1 0%, transparent 58%),
+    radial-gradient(ellipse at -8% -16%, #f5ffc9 4%, transparent 52%),
+    repeating-linear-gradient(153deg, transparent 0 50px, rgba(255,255,255,.61) 52px 53px, transparent 56px 75px),
+    linear-gradient(127deg, #eef9ec 22%, #c0e1db 58%, #d3d7ea 96%);
+}
+main > .hero::after {
+  z-index: -1;
+  inset: 5px;
+  border: 1px solid rgba(255,255,255,.91);
+  border-radius: inherit;
+  background: linear-gradient(112deg, rgba(255,255,249,.66), rgba(251,253,252,.35) 56%, rgba(247,254,254,.13));
+  box-shadow: inset 1px 1px 4px rgba(255,255,255,.91),
+              inset 0 -4px 9px rgba(95,141,146,.18);
+}
+@supports ((backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px))) {
+  main > .hero::after {
+    -webkit-backdrop-filter: blur(10px) saturate(118%);
+    backdrop-filter: blur(10px) saturate(118%);
+  }
+}
+main > .hero > div:first-child {
+  position: relative;
+}
+main > .hero h1 {
+  color: #143b34;
+  text-shadow: 0 1px 1px rgba(255,255,255,.56);
+}
+main > .hero p {
+  color: #34594f;
+}
+main > .hero .eyebrow {
+  color: #3f6353;
+}
+main > .hero #today-link {
+  min-height: 47px;
+  display: inline-flex;
+  align-items: center;
+  background: linear-gradient(170deg, #407b70, #12382f 70%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 7px 16px rgba(22,63,54,.27);
+}
+main > .hero #today-link:hover {
+  background: #193e36;
+}
+main > .hero .hero-art {
+  border: 1px solid rgba(255,255,255,.88);
+  background:
+    radial-gradient(ellipse at 20% 5%, rgba(255,255,255,.84), transparent 61%),
+    radial-gradient(ellipse at 91% 100%, rgba(133,202,197,.62), transparent 61%),
+    linear-gradient(120deg, rgba(231,245,221,.53), rgba(218,232,242,.35));
+  border-radius: clamp(28px, 3.8vw, 51px);
+  box-shadow: inset 1px 1px 3px rgba(255,255,255,.98),
+              inset 0 -2px 4px rgba(79,125,128,.18),
+              0 20px 34px -20px rgba(37,71,76,.46);
+}
+main > .hero .note {
+  background: linear-gradient(145deg, rgba(255,255,247,.97), rgba(241,252,234,.84));
+  border: 1px solid rgba(255,255,255,.84);
+  border-radius: 13px;
+  box-shadow: 11px 15px 0 rgba(157,192,132,.55), 0 12px 28px rgba(35,77,64,.13);
+}
+@media (max-width: 560px) {
+  main > .hero {
+    padding: clamp(19px, 5.5vw, 29px);
+    gap: 24px;
+  }
+  main > .hero .hero-art {
+    min-height: 240px;
+  }
+}
+@media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+  main > .hero {
+    background: #edf5ef;
+    border-color: #557266;
+    box-shadow: none;
+  }
+  main > .hero::before,
+  main > .hero::after {
+    display: none;
+  }
+  main > .hero .hero-art,
+  main > .hero .note {
+    background: #f8faf4;
+    border-color: #6e8875;
+    box-shadow: none;
+  }
+}
+@media (forced-colors: active) {
+  main > .hero,
+  main > .hero .hero-art,
+  main > .hero .note {
+    background: Canvas;
+    color: CanvasText;
+    border-color: CanvasText;
+    box-shadow: none;
+  }
+  main > .hero::before,
+  main > .hero::after {
+    display: none;
+  }
+  main > .hero #today-link {
+    background: Highlight;
+    color: HighlightText;
+  }
+}
