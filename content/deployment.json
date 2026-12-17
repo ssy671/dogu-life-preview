@@ -1,5 +1,6 @@
 {
-  "status": "verified",
-  "fingerprint": "b18cfd10dd21c17fcef4f8410b98c8f83fdd5ffde863315ab3c0583e5d57c5a7",
-  "updated_at": "2026-11-19T03:16:50.027235+00:00"
+  "status": "pending",
+  "fingerprint": null,
+  "updated_at": "2026-12-17T02:09:42.258310+00:00",
+  "pending_fingerprint": "7010c28357994107085babbfdead9968211e136cc37e5017ac2d5763d99d42ae"
 }
