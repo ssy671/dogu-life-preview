@@ -198,3 +198,122 @@ header nav a[aria-current="page"] { text-decoration: underline; text-underline-o
   18% { opacity: .46; }
   100% { transform: translate(-50%, -50%) scale(1.25); opacity: 0; }
 }
+
+/* Liquid Glass-inspired controls only: reading surfaces stay opaque.
+   Use an opaque first paint; enhancement is local CSS with no script or asset. */
+body > header {
+  background: radial-gradient(ellipse at 85% -28%, #e0ead2 0, var(--paper) 64%);
+}
+body > header > nav,
+#articles .search,
+#category-tabs a:not(.active) {
+  border: 1px solid #a9bba7;
+  background: #f8faf4;
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 #fff, 0 2px 7px rgba(24, 62, 55, .09);
+}
+body > header > nav {
+  gap: 4px;
+  padding: 4px;
+  max-width: 100%;
+}
+body > header > nav a {
+  border-radius: 999px;
+  justify-content: center;
+  padding: 0 clamp(10px, 1.8vw, 18px);
+  white-space: nowrap;
+}
+body > header > nav a:hover,
+#category-tabs a:not(.active):hover {
+  background: #e7efdf;
+}
+body > header > nav a[aria-current="page"] {
+  background: #dce9d7;
+}
+.hero #today-link,
+#category-tabs a.active {
+  border-radius: 999px;
+  color: #fff;
+  background: #22483e;
+  background: linear-gradient(170deg, #386457, #173b32 77%);
+  border-color: #173b32;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .30), 0 3px 8px rgba(24, 62, 55, .19);
+}
+.hero #today-link:hover {
+  background: #193b32;
+}
+#articles .search {
+  padding: 3px;
+  align-items: stretch;
+}
+#articles .search input {
+  color: var(--ink);
+  background: transparent;
+  border-radius: 999px;
+}
+#articles .search input::placeholder {
+  color: #50695e;
+  opacity: 1;
+}
+#articles .search button {
+  background: #dce9d7;
+  border-radius: 999px;
+  font-weight: 700;
+}
+#articles .search button:hover {
+  background: #d0e2cc;
+}
+/* Draw focus inside the clipping search capsule, not outside its edges. */
+#articles .search :is(input, button):focus-visible {
+  outline-offset: -3px;
+}
+@supports ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
+  body > header > nav,
+  #articles .search {
+    background: linear-gradient(155deg, rgba(255,255,255,.88), rgba(242,248,233,.62));
+    -webkit-backdrop-filter: blur(8px) saturate(125%);
+    backdrop-filter: blur(8px) saturate(125%);
+  }
+}
+@media (max-width: 560px) {
+  body > header > nav {
+    gap: 2px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body > header > nav a,
+  #articles .search button,
+  .hero #today-link,
+  #category-tabs a {
+    transition: none;
+    animation: none;
+  }
+}
+@media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+  body > header > nav,
+  #articles .search {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: #f8faf4;
+    border-color: #557266;
+  }
+}
+@media (forced-colors: active) {
+  body > header,
+  body > header > nav,
+  #articles .search {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+    background: Canvas;
+    border-color: CanvasText;
+  }
+  body > header > nav a[aria-current="page"],
+  #category-tabs a.active,
+  #articles .search button,
+  .hero #today-link {
+    background: Highlight;
+    color: HighlightText;
+    border: 1px solid HighlightText;
+  }
+}
